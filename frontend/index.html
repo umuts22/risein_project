@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Stellar Message Board - A decentralized message board built on Stellar Soroban smart contracts" />
+    <meta name="keywords" content="Stellar, Soroban, Blockchain, dApp, Smart Contract, Message Board" />
+    <title>Stellar Message Board | Soroban dApp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+    <div id="particles-bg"></div>
+    
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="16" cy="16" r="14" stroke="url(#grad1)" stroke-width="2"/>
+                            <circle cx="16" cy="16" r="6" fill="url(#grad1)"/>
+                            <path d="M16 2 L16 6 M16 26 L16 30 M2 16 L6 16 M26 16 L30 16" stroke="url(#grad1)" stroke-width="2" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="grad1" x1="0" y1="0" x2="32" y2="32">
+                                    <stop offset="0%" stop-color="#7C3AED"/>
+                                    <stop offset="100%" stop-color="#06B6D4"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <h1>Stellar Message Board</h1>
+                </div>
+                <div class="network-badge">
+                    <span class="network-dot"></span>
+                    Testnet
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Status Card -->
+            <section class="card status-card" id="status-section">
+                <div class="card-header">
+                    <h2>🔗 Connection Status</h2>
+                </div>
+                <div class="status-grid">
+                    <div class="status-item">
+                        <span class="status-label">Network</span>
+                        <span class="status-value" id="network-status">Stellar Testnet</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Contract</span>
+                        <span class="status-value truncate" id="contract-status">Initializing...</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Your Account</span>
+                        <span class="status-value truncate" id="account-status">Not connected</span>
+                    </div>
+                    <div class="status-item">
+                        <span class="status-label">Total Messages</span>
+                        <span class="status-value" id="message-count">—</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wallet Section -->
+            <section class="card wallet-card" id="wallet-section">
+                <div class="card-header">
+                    <h2>👛 Wallet</h2>
+                </div>
+                <div class="wallet-content">
+                    <p class="wallet-description">
+                        Generate a new Testnet wallet or enter your secret key to connect.
+                        The wallet will be funded automatically via Stellar Friendbot.
+                    </p>
+                    <div class="wallet-actions">
+                        <button class="btn btn-primary" id="connect-wallet-btn">
+                            <span class="btn-icon">🔗</span>
+                            Connect Wallet
+                        </button>
+                        <button class="btn btn-secondary" id="generate-wallet-btn">
+                            <span class="btn-icon">✨</span>
+                            Generate New
+                        </button>
+                    </div>
+                    <div class="wallet-info hidden" id="wallet-info">
+                        <div class="info-row">
+                            <label>Public Key:</label>
+                            <code id="public-key">—</code>
+                        </div>
+                        <div class="info-row">
+                            <label>Balance:</label>
+                            <code id="balance">—</code>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Write Message Section -->
+            <section class="card write-card" id="write-section">
+                <div class="card-header">
+                    <h2>✍️ Write Message</h2>
+                </div>
+                <div class="write-content">
+                    <div class="form-group">
+                        <label for="message-input">Your Message</label>
+                        <textarea 
+                            id="message-input" 
+                            class="input-field textarea" 
+                            placeholder="Write your message on the Stellar blockchain..."
+                            maxlength="256"
+                            rows="3"
+                        ></textarea>
+                        <span class="char-count"><span id="char-current">0</span>/256</span>
+                    </div>
+                    <button class="btn btn-primary btn-full" id="send-message-btn" disabled>
+                        <span class="btn-icon">🚀</span>
+                        Send to Blockchain
+                    </button>
+                </div>
+            </section>
+
+            <!-- Read Message Section -->
+            <section class="card read-card" id="read-section">
+                <div class="card-header">
+                    <h2>📖 Read Message</h2>
+                </div>
+                <div class="read-content">
+                    <div class="form-group">
+                        <label for="read-address-input">User Address</label>
+                        <div class="input-row">
+                            <input 
+                                type="text" 
+                                id="read-address-input" 
+                                class="input-field" 
+                                placeholder="Enter a Stellar public key (G...)"
+                            />
+                            <button class="btn btn-secondary" id="read-my-btn">My Address</button>
+                        </div>
+                    </div>
+                    <button class="btn btn-accent btn-full" id="read-message-btn" disabled>
+                        <span class="btn-icon">🔍</span>
+                        Read from Blockchain
+                    </button>
+                    <div class="message-result hidden" id="message-result">
+                        <div class="result-label">Stored Message:</div>
+                        <div class="result-content" id="result-content">—</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transaction Log -->
+            <section class="card log-card" id="log-section">
+                <div class="card-header">
+                    <h2>📋 Transaction Log</h2>
+                    <button class="btn btn-ghost btn-sm" id="clear-log-btn">Clear</button>
+                </div>
+                <div class="log-content" id="log-content">
+                    <div class="log-entry log-info">
+                        <span class="log-time">—</span>
+                        <span class="log-msg">Waiting for connection...</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Built with 💜 on <a href="https://stellar.org" target="_blank" rel="noopener">Stellar</a> | 
+            <a href="https://stellar.expert/explorer/testnet" target="_blank" rel="noopener">Explorer</a> | 
+            RiseIn Bootcamp Project</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay hidden" id="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loading-text">Processing...</p>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Wallet Connect Modal -->
+    <div class="modal-overlay hidden" id="wallet-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Connect Wallet</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-content">
+                <div class="wallet-options">
+                    <button class="wallet-option" id="connect-freighter-btn">
+                        <div class="wallet-option-icon">🦌</div>
+                        <div class="wallet-option-info">
+                            <span class="wallet-option-name">Freighter</span>
+                            <span class="wallet-option-desc">Checking...</span>
+                        </div>
+                    </button>
+                    <div id="freighter-help" class="freighter-help hidden">
+                        <p><strong>Freighter not detected?</strong></p>
+                        <ol>
+                            <li>Install <a href="https://www.freighter.app/" target="_blank">Freighter extension</a></li>
+                            <li><strong>Click the Freighter icon 🦌 in your toolbar</strong></li>
+                            <li>Unlock your wallet with password</li>
+                            <li>In Freighter: Settings → Connected sites → Add "localhost"</li>
+                            <li>Refresh this page (F5)</li>
+                        </ol>
+                        <p><em>Still not working? Open browser console (F12) and type: <code>debugFreighter()</code></em></p>
+                    </div>
+                    <div class="wallet-divider">
+                        <span>OR</span>
+                    </div>
+                    <div class="secret-key-form">
+                        <label for="secret-key-input">Enter Secret Key</label>
+                        <input 
+                            type="password" 
+                            id="secret-key-input" 
+                            class="input-field" 
+                            placeholder="S... (starts with S)"
+                        />
+                        <button class="btn btn-primary btn-full" id="connect-secret-btn">
+                            Connect with Secret Key
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

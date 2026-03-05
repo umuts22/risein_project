@@ -1,0 +1,19 @@
+{
+  "name": "stellar-message-board",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Stellar Soroban Message Board - Fullstack dApp",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.1.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0",
+    "buffer": "^6.0.3"
+  }
+}
